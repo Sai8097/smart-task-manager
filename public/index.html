@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Log in to Smart Task Manager">
+    <title>Smart Task Manager - Login</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#0f172a">
+    <link rel="apple-touch-icon" href="./icons/icon.svg">
+    <!-- Inline minimal icons -->
+    <style>
+        .error-msg {
+            color: var(--danger);
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+            text-align: center;
+            min-height: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-container">
+        <!-- Login Form -->
+        <div class="auth-card" id="loginFormContainer">
+            <h1 class="auth-title">Welcome Back</h1>
+            <p class="auth-subtitle">Log in to manage your tasks effectively</p>
+            
+            <div id="loginError" class="error-msg"></div>
+
+            <form id="loginForm">
+                <div class="input-group">
+                    <label class="input-label" for="loginUsername">Username</label>
+                    <input type="text" id="loginUsername" class="input-field" required placeholder="Enter username">
+                </div>
+                <div class="input-group">
+                    <label class="input-label" for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" class="input-field" required placeholder="Enter password">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Sign In</button>
+            </form>
+            
+            <div class="auth-switch">
+                Don't have an account? <span id="showRegister">Sign up</span>
+            </div>
+        </div>
+
+        <!-- Register Form -->
+        <div class="auth-card hidden" id="registerFormContainer">
+            <h1 class="auth-title">Create Account</h1>
+            <p class="auth-subtitle">Join us and streamline your workflow</p>
+
+            <div id="registerError" class="error-msg"></div>
+
+            <form id="registerForm">
+                <div class="input-group">
+                    <label class="input-label" for="regUsername">Username</label>
+                    <input type="text" id="regUsername" class="input-field" required placeholder="Choose a username">
+                </div>
+                <div class="input-group">
+                    <label class="input-label" for="regPassword">Password</label>
+                    <input type="password" id="regPassword" class="input-field" required placeholder="Secure password (min 6 chars)">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Sign Up</button>
+            </form>
+            
+            <div class="auth-switch">
+                Already have an account? <span id="showLogin">Log in</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="./js/auth.js"></script>
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js');
+        });
+      }
+    </script>
+</body>
+</html>
